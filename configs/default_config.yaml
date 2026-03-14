@@ -1,0 +1,36 @@
+# Physics-Informed GRN — Default Configuration
+
+data:
+  n_genes: 5              # Number of genes in the network
+  n_timepoints: 50        # Number of observed time points
+  t_start: 0.0
+  t_end: 10.0
+  noise_std: 0.05         # Gaussian noise standard deviation
+  sparsity: 0.4           # Fraction of edges in ground-truth GRN
+  seed: 42
+
+model:
+  hidden_layers: [64, 128, 128, 64]   # PINN hidden architecture
+  activation: tanh
+  output_activation: softplus         # Ensures non-negative expression
+
+training:
+  epochs: 3000
+  lr: 1.0e-3
+  lr_scheduler: cosine                # cosine | step | none
+  lr_step_size: 500
+  lr_gamma: 0.5
+  lambda_physics: 0.1                 # Weight for physics residual loss
+  n_collocation: 1000                 # Dense time pts for physics loss
+  batch_size: null                    # null = full-batch
+  clip_grad_norm: 1.0
+  checkpoint_every: 500
+  checkpoint_dir: checkpoints/
+
+inference:
+  threshold: 0.1                      # Absolute value threshold for W
+  top_k: null                         # If set, keep only top-k edges
+
+results:
+  output_dir: results/
+  dpi: 150

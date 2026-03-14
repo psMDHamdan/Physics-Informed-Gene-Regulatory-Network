@@ -1,0 +1,59 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# --- Environments ---
+.env
+.venv
+venv/
+ENV/
+env.bak/
+venv.bak/
+# For setup.sh custom path
+pinn_grn_env/
+
+# --- Jupyter Notebook ---
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+*.ipynb
+
+# --- IDEs / Editors ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# --- Project Specific (Data & Models) ---
+# Ignore generated data and results
+data/synthetic/
+results/*
+checkpoints/*
+
+# Keep structural files
+!data/synthetic_grn_data.py
+!results/.gitkeep
+!checkpoints/.gitkeep
+
+# Ignore logs
+*.log

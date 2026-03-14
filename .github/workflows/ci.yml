@@ -1,0 +1,36 @@
+name: PINN-GRN CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install torch numpy scipy matplotlib seaborn networkx scikit-learn pandas pyyaml tqdm
+
+    - name: Syntax check
+      run: |
+        python -c "import ast, os; [ast.parse(open(os.path.join(r,f)).read()) for r,_,files in os.walk('.') for f in files if f.endswith('.py')]"
+
+    - name: Test data generation
+      run: |
+        python main.py generate --n_genes 3 --n_timepoints 10 --noise 0.05
+
+    - name: Test training (smoke test)
+      run: |
+        python main.py train --epochs 10
